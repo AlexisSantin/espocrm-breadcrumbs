@@ -100,6 +100,16 @@ export function install(view) {
             return;
         }
 
+        // A screen the trail does not record (a form to create or edit a record…): no step is
+        // the current one any more.
+        try {
+            if (state.view && state.userId && !entryFor(state.view, '')) {
+                getStore(state.userId).clearCurrent();
+            }
+        } catch (e) {
+            console.warn('Breadcrumbs:', e);
+        }
+
         const id = route.options && route.options.id;
 
         if (route.action === 'view' && route.controller && typeof id === 'string' && id && state.userId) {
@@ -158,14 +168,35 @@ function capture(title) {
 
     state.userId = userId;
 
+    const entry = entryFor(view, title);
+
+    if (!entry) {
+        return;
+    }
+
+    if (state.pending && state.pending.key === entry.key) {
+        state.pending = null;
+    }
+
+    getStore(userId).add(entry, {current: true});
+}
+
+/**
+ * The step of the screen the router shows.
+ *
+ * @param {import('view').default} view
+ * @param {string} title
+ * @return {import('breadcrumbs:helpers/trail').Entry|null} Null for a screen the trail does not record.
+ */
+function entryFor(view, title) {
     const router = view.getRouter();
     const route = (router.getLast && router.getLast()) || {};
 
     const metadata = view.getMetadata();
     const language = view.getLanguage();
-    const store = getStore(userId);
+    const store = getStore(view.getUser().id);
 
-    const entry = entryFromRoute({
+    return entryFromRoute({
         url: router.getCurrentUrl(),
         controller: route.controller,
         action: route.action,
@@ -184,14 +215,4 @@ function capture(title) {
             return record ? record.label : null;
         },
     });
-
-    if (!entry) {
-        return;
-    }
-
-    if (state.pending && state.pending.key === entry.key) {
-        state.pending = null;
-    }
-
-    store.add(entry, {current: true});
 }

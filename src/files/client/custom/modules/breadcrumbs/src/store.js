@@ -151,6 +151,18 @@ class TrailStore {
     }
 
     /**
+     * This tab shows a screen the trail does not record.
+     */
+    clearCurrent() {
+        if (this.currentUid === null) {
+            return;
+        }
+
+        this.currentUid = null;
+        this.emit();
+    }
+
+    /**
      * Called on each navigation: the next screen is a new visit.
      */
     startVisit() {
