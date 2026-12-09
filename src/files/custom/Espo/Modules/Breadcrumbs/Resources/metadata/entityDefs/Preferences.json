@@ -1,0 +1,10 @@
+{
+    "fields": {
+        "breadcrumbsStyle": {
+            "type": "enum",
+            "options": ["chips", "text"],
+            "default": "chips",
+            "tooltip": true
+        }
+    }
+}

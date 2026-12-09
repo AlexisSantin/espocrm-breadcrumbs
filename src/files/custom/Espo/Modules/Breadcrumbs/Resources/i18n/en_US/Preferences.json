@@ -1,0 +1,14 @@
+{
+    "fields": {
+        "breadcrumbsStyle": "Recent screens trail"
+    },
+    "options": {
+        "breadcrumbsStyle": {
+            "chips": "Chips",
+            "text": "Text"
+        }
+    },
+    "tooltips": {
+        "breadcrumbsStyle": "How the last screens you viewed show at the top left: as chips, or as plain text links separated by ›."
+    }
+}

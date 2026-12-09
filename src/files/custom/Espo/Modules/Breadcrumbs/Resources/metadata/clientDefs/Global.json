@@ -1,0 +1,6 @@
+{
+    "viewSetupHandlers": {
+        "record/detail": ["__APPEND__", "breadcrumbs:handlers/record"],
+        "record/edit": ["__APPEND__", "breadcrumbs:handlers/record"]
+    }
+}

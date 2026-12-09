@@ -1,0 +1,14 @@
+{
+    "fields": {
+        "breadcrumbsStyle": "Fil d'Ariane"
+    },
+    "options": {
+        "breadcrumbsStyle": {
+            "chips": "Pastilles",
+            "text": "Texte"
+        }
+    },
+    "tooltips": {
+        "breadcrumbsStyle": "Comment s'affichent en haut à gauche les derniers écrans consultés : en pastilles, ou en simples liens séparés par ›."
+    }
+}

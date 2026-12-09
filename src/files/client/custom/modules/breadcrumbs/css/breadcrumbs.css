@@ -1,0 +1,337 @@
+/*
+ * This file is part of Breadcrumbs for EspoCRM.
+ * Copyright (C) 2026 Alexis SANTIN
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* Colours come from the theme (Lucid tokens first, then EspoCRM's own variables). */
+
+/* The navbar item takes the free space left of the search box (side navbar). */
+#navbar .navbar-right > li.breadcrumbs-navbar-item {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-right: auto;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+}
+
+.breadcrumbs-bar {
+    --bc-text: var(--lucid-text-secondary, var(--text-gray-color, #555));
+    --bc-strong: var(--lucid-text, var(--gray-dark, #333));
+    --bc-faint: var(--lucid-text-faint, var(--text-muted-color, #999));
+    --bc-border: var(--lucid-border, var(--default-border-color, #e0e0e0));
+    --bc-surface: var(--lucid-surface, var(--panel-bg, #fff));
+    --bc-current-bg: var(--lucid-brand-subtle,
+        color-mix(in srgb, var(--brand-primary, #337ab7) 12%, var(--panel-bg, #fff)));
+    --bc-current-border: var(--lucid-brand-border, transparent);
+    --bc-current-text: var(--lucid-brand-text, var(--brand-primary, #337ab7));
+    --bc-hover: var(--lucid-hover, var(--dropdown-link-hover-bg, #f2f2f2));
+
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    width: 100%;
+    padding: 0 12px 0 16px;
+    font-size: 13px;
+}
+
+.breadcrumbs-menu {
+    flex: none;
+    position: relative;
+}
+
+.breadcrumbs-bar .breadcrumbs-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin-right: 4px;
+    border-radius: 999px;
+    color: var(--bc-text);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.breadcrumbs-bar .breadcrumbs-toggle:hover,
+.breadcrumbs-bar .breadcrumbs-toggle:focus {
+    background: var(--bc-hover);
+    color: var(--bc-strong);
+    text-decoration: none;
+}
+
+.breadcrumbs-toggle .fas {
+    font-size: 11px;
+}
+
+.breadcrumbs-toggle-route {
+    display: none;
+}
+
+.breadcrumbs-trail {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+}
+
+.breadcrumbs-step {
+    display: flex;
+    align-items: center;
+    flex: none;
+    min-width: 0;
+}
+
+.breadcrumbs-step[hidden] {
+    display: none;
+}
+
+/* The last step may shrink when nothing else is left. */
+.breadcrumbs-step.is-alone {
+    flex-shrink: 1;
+}
+
+.breadcrumbs-bar .breadcrumbs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    white-space: nowrap;
+    line-height: 1;
+    color: var(--bc-text);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.breadcrumbs-bar .breadcrumbs-link:hover,
+.breadcrumbs-bar .breadcrumbs-link:focus {
+    color: var(--bc-strong);
+    text-decoration: none;
+}
+
+.breadcrumbs-icon {
+    flex: none;
+    width: 14px;
+    font-size: 12px;
+    text-align: center;
+}
+
+.breadcrumbs-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.breadcrumbs-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+.breadcrumbs-modal-mark {
+    flex: none;
+    font-size: 10px;
+    color: var(--bc-faint);
+}
+
+.breadcrumbs-sep {
+    flex: none;
+    margin: 0 4px;
+    color: var(--bc-faint);
+    font-size: 10px;
+}
+
+/* Chips */
+.breadcrumbs-chips .breadcrumbs-toggle {
+    border: 1px solid var(--bc-border);
+    background: var(--bc-surface);
+}
+
+.breadcrumbs-chips .breadcrumbs-link {
+    height: 28px;
+    padding: 0 11px;
+    border: 1px solid var(--bc-border);
+    border-radius: 999px;
+    background: var(--bc-surface);
+}
+
+.breadcrumbs-chips .breadcrumbs-link:hover,
+.breadcrumbs-chips .breadcrumbs-link:focus {
+    background: var(--bc-hover);
+}
+
+.breadcrumbs-chips .is-current .breadcrumbs-link {
+    background: var(--bc-current-bg);
+    border-color: var(--bc-current-border);
+    color: var(--bc-current-text);
+    font-weight: 600;
+}
+
+/* Text */
+.breadcrumbs-text .breadcrumbs-link {
+    padding: 4px 2px;
+}
+
+.breadcrumbs-text .breadcrumbs-sep {
+    margin: 0 6px;
+    font-size: 13px;
+}
+
+.breadcrumbs-text .is-current .breadcrumbs-link {
+    color: var(--bc-strong);
+    font-weight: 600;
+}
+
+/* Top navbar: no room for the trail, only the button of the list. */
+.breadcrumbs-compact {
+    padding: 0 4px;
+    height: 100%;
+}
+
+.breadcrumbs-compact .breadcrumbs-trail {
+    display: none;
+}
+
+.breadcrumbs-compact .breadcrumbs-toggle-chevron {
+    display: none;
+}
+
+.breadcrumbs-compact .breadcrumbs-toggle-route {
+    display: inline;
+    font-size: 14px;
+}
+
+.breadcrumbs-compact .breadcrumbs-toggle {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: none;
+    margin: 0;
+}
+
+#navbar .navbar-right > li.breadcrumbs-navbar-item .breadcrumbs-compact {
+    padding-top: 0;
+}
+
+/* The list (the navbar's own rules align its menus on the right) */
+#navbar .navbar-right .breadcrumbs-bar .breadcrumbs-dropdown {
+    left: 0;
+    right: auto;
+}
+
+/* Top navbar: the button sits near the right edge, the list opens leftwards. */
+#navbar .navbar-right .breadcrumbs-bar.breadcrumbs-compact .breadcrumbs-dropdown {
+    left: auto;
+    right: 0;
+}
+
+.breadcrumbs-bar .breadcrumbs-dropdown {
+    width: 370px;
+    max-width: calc(100vw - 24px);
+    max-height: min(560px, calc(100vh - 80px));
+    overflow-y: auto;
+    padding: 0 0 6px;
+    font-size: 13px;
+}
+
+.breadcrumbs-menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px 10px;
+    border-bottom: 1px solid var(--bc-border);
+    margin-bottom: 4px;
+}
+
+.breadcrumbs-menu-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--bc-strong);
+}
+
+.breadcrumbs-bar .breadcrumbs-clear {
+    color: var(--bc-text);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.breadcrumbs-empty {
+    padding: 12px 16px;
+    color: var(--bc-faint);
+}
+
+.breadcrumbs-dropdown > li.dropdown-header {
+    padding: 10px 16px 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.breadcrumbs-dropdown > li.breadcrumbs-row > a.breadcrumbs-row-link {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    margin: 0 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    color: var(--bc-strong);
+    text-decoration: none;
+}
+
+.breadcrumbs-row-link .breadcrumbs-icon {
+    grid-row: 1 / 3;
+    font-size: 13px;
+    width: 20px;
+}
+
+.breadcrumbs-row-link .breadcrumbs-label {
+    max-width: none;
+    font-weight: 500;
+    font-size: 13.5px;
+}
+
+.breadcrumbs-row-link .breadcrumbs-name {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.breadcrumbs-row-type {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 12px;
+    color: var(--bc-faint);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.breadcrumbs-row-time {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    font-size: 12px;
+    color: var(--bc-faint);
+}
+
+.breadcrumbs-dropdown > li.breadcrumbs-row.is-current > a.breadcrumbs-row-link,
+.breadcrumbs-dropdown > li.breadcrumbs-row.is-current > a.breadcrumbs-row-link:hover,
+.breadcrumbs-dropdown > li.breadcrumbs-row.is-current > a.breadcrumbs-row-link:focus {
+    background: var(--bc-current-bg);
+    color: var(--bc-current-text);
+}
+
+.breadcrumbs-dropdown > li.breadcrumbs-row > a.breadcrumbs-row-link:hover,
+.breadcrumbs-dropdown > li.breadcrumbs-row > a.breadcrumbs-row-link:focus {
+    background: var(--bc-hover);
+    color: var(--bc-strong);
+}
