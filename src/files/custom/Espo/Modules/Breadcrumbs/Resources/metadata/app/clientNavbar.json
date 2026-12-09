@@ -1,0 +1,10 @@
+{
+    "items": {
+        "breadcrumbs": {
+            "view": "breadcrumbs:views/site/navbar/trail",
+            "class": "breadcrumbs-navbar-item hidden-xs",
+            "order": 1,
+            "disabled": false
+        }
+    }
+}

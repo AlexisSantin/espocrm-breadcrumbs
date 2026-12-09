@@ -1,0 +1,25 @@
+{
+  "name": "espocrm-ext-breadcrumbs",
+  "version": "0.1.0",
+  "description": "Breadcrumbs: a trail of the last screens you viewed (records, lists, Administration pages, quick views), at the top left.",
+  "scripts": {
+    "copy": "node build --copy",
+    "sync": "node build --copy",
+    "extension": "node build --extension",
+    "clear-cache": "docker compose -f ../compose.yaml exec -T web php clear_cache.php",
+    "rebuild": "node build --rebuild",
+    "all": "node build --all",
+    "test": "node --test tests/*.test.js"
+  },
+  "type": "module",
+  "author": "Alexis SANTIN",
+  "license": "AGPL-3.0-or-later",
+  "dependencies": {
+    "espo-extension-tools": "github:espocrm/extension-tools#0.4.5",
+    "fs-extra": "^9.0.0"
+  },
+  "engines": {
+    "npm": ">=8",
+    "node": ">=20"
+  }
+}

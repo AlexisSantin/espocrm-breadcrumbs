@@ -1,0 +1,11 @@
+{
+    "module": "Breadcrumbs",
+    "name": "Breadcrumbs",
+    "description": "A trail of the last screens you viewed, at the top left: records, lists, Administration pages and quick views, with the last 30 in a list. Kept in your browser, per user; access rights are checked again when shown. Source code, documentation and issues: https://github.com/AlexisSantin/espocrm-breadcrumbs",
+    "author": "Alexis SANTIN",
+    "bundled": true,
+    "acceptableVersions": [
+        ">=10.0.3"
+    ],
+    "scripts": []
+}
