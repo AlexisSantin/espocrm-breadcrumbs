@@ -1,6 +1,6 @@
 {
   "name": "espocrm-ext-breadcrumbs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Breadcrumbs: a trail of the last screens you viewed (records, lists, Administration pages, quick views), at the top left.",
   "scripts": {
     "copy": "node build --copy",
