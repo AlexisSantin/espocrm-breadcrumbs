@@ -25,6 +25,7 @@ import moment from 'moment';
 import {getStore} from 'breadcrumbs:store';
 import {install, uninstall} from 'breadcrumbs:tracker';
 import {groupByDay} from 'breadcrumbs:helpers/trail';
+import {STYLE, VISIBLE, getValue, isEnabled, isShown} from 'breadcrumbs:helpers/options';
 
 /** Icon of a screen without an icon of its own. */
 const DEFAULT_ICON = 'far fa-file-alt';
@@ -44,6 +45,9 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
  * The trail in the navbar: the last screens, left of the search box, and a list of the last 30.
  *
  * In the top navbar (tabs on top) there is no room left: only the button of the list shows.
+ *
+ * Not there when the administrator turned Breadcrumbs off. A user for whom the trail is hidden
+ * (their choice, or the administrator's) sees nothing, and no screen is recorded.
  */
 export default class BreadcrumbsTrailView extends View {
 
@@ -73,7 +77,7 @@ export default class BreadcrumbsTrailView extends View {
     }
 
     isAvailable() {
-        return !this.isPortal();
+        return !this.isPortal() && isEnabled(this.getConfig());
     }
 
     /**
@@ -87,8 +91,8 @@ export default class BreadcrumbsTrailView extends View {
     }
 
     setup() {
-        // No trail in the portal.
-        if (this.isPortal()) {
+        // No trail in the portal, nor when Breadcrumbs is off.
+        if (this.isPortal() || !isEnabled(this.getConfig())) {
             return;
         }
 
@@ -99,7 +103,8 @@ export default class BreadcrumbsTrailView extends View {
         const unsubscribe = this.store.subscribe(() => this.fill());
 
         this.listenTo(this.getPreferences(), 'update', () => this.fill());
-        this.listenTo(this.getPreferences(), 'change:breadcrumbsStyle', () => this.fill());
+        this.listenTo(this.getPreferences(), `change:${STYLE}`, () => this.fill());
+        this.listenTo(this.getPreferences(), `change:${VISIBLE}`, () => this.fill());
 
         this.once('remove', () => {
             unsubscribe();
@@ -187,7 +192,20 @@ export default class BreadcrumbsTrailView extends View {
             return;
         }
 
-        const style = this.getPreferences().get('breadcrumbsStyle') === 'text' ? 'text' : 'chips';
+        const shown = isShown(this.getConfig(), this.getPreferences());
+        const item = this.element ? this.element.closest('li') || this.element : null;
+
+        if (item) {
+            item.classList.toggle('hidden', !shown);
+        }
+
+        if (!shown) {
+            trail.innerHTML = '';
+
+            return;
+        }
+
+        const style = getValue(this.getConfig(), this.getPreferences(), STYLE) === 'text' ? 'text' : 'chips';
 
         bar.classList.toggle('breadcrumbs-chips', style === 'chips');
         bar.classList.toggle('breadcrumbs-text', style === 'text');

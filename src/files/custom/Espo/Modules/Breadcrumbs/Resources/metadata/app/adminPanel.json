@@ -1,0 +1,14 @@
+{
+    "customization": {
+        "itemList": [
+            "__APPEND__",
+            {
+                "url": "#Admin/breadcrumbs",
+                "label": "Breadcrumbs",
+                "iconClass": "fas fa-route",
+                "description": "breadcrumbs",
+                "recordView": "breadcrumbs:views/admin/settings"
+            }
+        ]
+    }
+}

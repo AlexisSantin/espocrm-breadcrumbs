@@ -19,52 +19,55 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  ************************************************************************/
 
-/** The preference field. */
-const FIELD = 'breadcrumbsStyle';
-
 /**
- * Adds the preference to the Preferences layout below the theme (the User Interface block): in
- * the free cell of the next row, else on a row of its own; without a theme field, in a block of
- * its own at the end.
+ * Adds preferences to the Preferences layout below the theme (the User Interface block), one
+ * per row, in the given order: the first one in the free cell of the row below the theme, else
+ * on a row of its own. Without a theme field, they go in a block of their own at the end.
  *
  * @param {Object[]} layout Panels of a record layout.
- * @return {boolean} Whether the field was added.
+ * @param {string[]} names The preference fields.
+ * @return {boolean} Whether a field was added.
  */
-export function insertField(layout) {
-    if (!Array.isArray(layout)) {
+export function insertFields(layout, names) {
+    if (!Array.isArray(layout) || !Array.isArray(names)) {
         return false;
     }
 
     const isCell = (cell, name) => !!cell && typeof cell === 'object' && cell.name === name;
     const hasCell = (row, name) => Array.isArray(row) && row.some(cell => isCell(cell, name));
+    const isInLayout = name => layout.some(panel => (panel.rows || []).some(row => hasCell(row, name)));
 
-    if (layout.some(panel => (panel.rows || []).some(row => hasCell(row, FIELD)))) {
+    const missing = names.filter(name => !isInLayout(name));
+
+    if (missing.length === 0) {
         return false;
     }
 
-    const cell = {name: FIELD};
-
     for (const panel of layout) {
         const rows = panel.rows || [];
-        const index = rows.findIndex(row => hasCell(row, 'theme'));
+        let index = rows.findIndex(row => hasCell(row, 'theme'));
 
         if (index === -1) {
             continue;
         }
 
-        const next = rows[index + 1];
+        for (const name of missing) {
+            const next = rows[index + 1];
 
-        // EspoCRM 10.1 leaves the first cell of that row free (Record Content Width is on the right).
-        if (Array.isArray(next) && next.length === 2 && next[0] === false) {
-            next[0] = cell;
-        } else {
-            rows.splice(index + 1, 0, [cell, false]);
+            // EspoCRM 10.1 leaves the first cell of that row free (Record Content Width is on the right).
+            if (Array.isArray(next) && next.length === 2 && next[0] === false) {
+                next[0] = {name: name};
+            } else {
+                rows.splice(index + 1, 0, [{name: name}, false]);
+            }
+
+            index++;
         }
 
         return true;
     }
 
-    layout.push({rows: [[cell, false]]});
+    layout.push({rows: missing.map(name => [{name: name}, false])});
 
     return true;
 }

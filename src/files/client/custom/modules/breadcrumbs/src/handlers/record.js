@@ -21,6 +21,7 @@
 
 import {entryFromRecord, recordKey} from 'breadcrumbs:helpers/trail';
 import {getStore} from 'breadcrumbs:store';
+import {isShown} from 'breadcrumbs:helpers/options';
 
 /**
  * Records a record seen in a modal (quick view, quick edit): those screens change no URL, so the
@@ -55,6 +56,12 @@ export default class BreadcrumbsRecordHandler {
                 // On the model, not the view: EspoCRM leaves the record page before the deletion
                 // is confirmed.
                 model.once('destroy', () => getStore(user.id).remove(key, {deleted: true}));
+            }
+
+            // The trail hidden for this user: nothing is recorded (a deleted record still leaves
+            // what was recorded before).
+            if (!isShown(view.getConfig(), view.getPreferences())) {
+                return;
             }
 
             view.once('after:render', () => {

@@ -1,0 +1,25 @@
+{
+    "labels": {
+        "Breadcrumbs options": "Options"
+    },
+    "fields": {
+        "breadcrumbsEnabled": "Activer Breadcrumbs",
+        "breadcrumbsVisible": "Afficher le fil d'Ariane",
+        "breadcrumbsVisibleUserEditable": "Modifiable par les utilisateurs",
+        "breadcrumbsStyle": "Style du fil d'Ariane",
+        "breadcrumbsStyleUserEditable": "Modifiable par les utilisateurs"
+    },
+    "options": {
+        "breadcrumbsStyle": {
+            "chips": "Pastilles",
+            "text": "Texte"
+        }
+    },
+    "tooltips": {
+        "breadcrumbsEnabled": "Désactivé, le fil quitte la barre du haut pour tout le monde, aucun écran n'est enregistré, et les options de Breadcrumbs disparaissent des Préférences des utilisateurs.",
+        "breadcrumbsVisible": "Les derniers écrans consultés s'affichent en haut à gauche. Quand le fil ne s'affiche pas, aucun écran n'est enregistré. Cette valeur s'applique à chaque utilisateur qui n'en a pas choisi une autre.",
+        "breadcrumbsVisibleUserEditable": "Affiche l'option dans les Préférences de chaque utilisateur (Interface utilisateur). Un utilisateur qui n'a rien choisi suit votre valeur, même quand vous la changez. Décoché, votre valeur s'applique à tout le monde.",
+        "breadcrumbsStyle": "L'aspect du fil : en pastilles, ou en simples liens séparés par ›. Cette valeur s'applique à chaque utilisateur qui n'en a pas choisi une autre.",
+        "breadcrumbsStyleUserEditable": "Affiche l'option dans les Préférences de chaque utilisateur (Interface utilisateur). Un utilisateur qui n'a rien choisi suit votre valeur, même quand vous la changez. Décoché, votre valeur s'applique à tout le monde."
+    }
+}

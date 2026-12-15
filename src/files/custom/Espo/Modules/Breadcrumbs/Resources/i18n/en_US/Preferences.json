@@ -1,6 +1,7 @@
 {
     "fields": {
-        "breadcrumbsStyle": "Recent screens trail"
+        "breadcrumbsVisible": "Show the recent screens trail",
+        "breadcrumbsStyle": "Style of the recent screens trail"
     },
     "options": {
         "breadcrumbsStyle": {
@@ -9,6 +10,7 @@
         }
     },
     "tooltips": {
-        "breadcrumbsStyle": "How the last screens you viewed show at the top left: as chips, or as plain text links separated by ›."
+        "breadcrumbsVisible": "The last screens you viewed show at the top left. When the trail does not show, no screen is recorded. Until you change it, this follows the administrator's setting.",
+        "breadcrumbsStyle": "How the last screens you viewed show at the top left: as chips, or as plain text links separated by ›. Until you change it, this follows the administrator's setting."
     }
 }

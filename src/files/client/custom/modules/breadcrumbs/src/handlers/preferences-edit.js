@@ -19,13 +19,15 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  ************************************************************************/
 
-import {insertField} from 'breadcrumbs:helpers/preferences-layout';
+import {insertFields} from 'breadcrumbs:helpers/preferences-layout';
+import {getUserOptionList} from 'breadcrumbs:helpers/options';
 
 /**
- * Preferences: adds the style of the trail (chips or text) to the User Interface block,
- * below the theme.
+ * Preferences: adds the Breadcrumbs options the administrator lets users change (show the trail,
+ * its style) to the User Interface block, below the theme. Nothing is added when Breadcrumbs is
+ * off.
  *
- * The field is inserted into EspoCRM's own layout of the page instead of replacing it, so the
+ * The fields are inserted into EspoCRM's own layout of the page instead of replacing it, so the
  * page keeps what a later EspoCRM version adds to it. If anything fails, the page stays as
  * EspoCRM made it.
  */
@@ -42,12 +44,18 @@ export default class BreadcrumbsPreferencesHandler {
         const view = /** @type {Object.<string, *>} */ this.view;
 
         try {
+            const names = getUserOptionList(view.getConfig());
+
+            if (names.length === 0) {
+                return;
+            }
+
             if (view.detailLayout) {
                 // The layout was read before this handler ran (it was cached): the fields are
                 // built again, before the page is first shown.
                 const layout = Espo.Utils.cloneDeep(view.detailLayout);
 
-                if (!insertField(layout)) {
+                if (!insertFields(layout, names)) {
                     return;
                 }
 
@@ -64,10 +72,10 @@ export default class BreadcrumbsPreferencesHandler {
 
             view.modifyDetailLayout = layout => {
                 modify(layout);
-                insertField(layout);
+                insertFields(layout, names);
             };
         } catch (e) {
-            console.warn('Breadcrumbs: the preference could not be added to the page.', e);
+            console.warn('Breadcrumbs: the preferences could not be added to the page.', e);
         }
     }
 }

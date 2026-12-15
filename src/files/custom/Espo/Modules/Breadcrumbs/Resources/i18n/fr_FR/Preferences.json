@@ -1,6 +1,7 @@
 {
     "fields": {
-        "breadcrumbsStyle": "Fil d'Ariane"
+        "breadcrumbsVisible": "Afficher le fil d'Ariane",
+        "breadcrumbsStyle": "Style du fil d'Ariane"
     },
     "options": {
         "breadcrumbsStyle": {
@@ -9,6 +10,7 @@
         }
     },
     "tooltips": {
-        "breadcrumbsStyle": "Comment s'affichent en haut à gauche les derniers écrans consultés : en pastilles, ou en simples liens séparés par ›."
+        "breadcrumbsVisible": "Les derniers écrans consultés s'affichent en haut à gauche. Quand le fil ne s'affiche pas, aucun écran n'est enregistré. Tant que vous ne le changez pas, ce réglage suit celui de l'administrateur.",
+        "breadcrumbsStyle": "Comment s'affichent en haut à gauche les derniers écrans consultés : en pastilles, ou en simples liens séparés par ›. Tant que vous ne le changez pas, ce réglage suit celui de l'administrateur."
     }
 }

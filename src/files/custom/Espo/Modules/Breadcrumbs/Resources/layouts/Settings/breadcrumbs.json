@@ -1,0 +1,34 @@
+[
+    {
+        "rows": [
+            [
+                {
+                    "name": "breadcrumbsEnabled"
+                },
+                false
+            ]
+        ]
+    },
+    {
+        "name": "breadcrumbsOptions",
+        "label": "Breadcrumbs options",
+        "rows": [
+            [
+                {
+                    "name": "breadcrumbsVisible"
+                },
+                {
+                    "name": "breadcrumbsVisibleUserEditable"
+                }
+            ],
+            [
+                {
+                    "name": "breadcrumbsStyle"
+                },
+                {
+                    "name": "breadcrumbsStyleUserEditable"
+                }
+            ]
+        ]
+    }
+]

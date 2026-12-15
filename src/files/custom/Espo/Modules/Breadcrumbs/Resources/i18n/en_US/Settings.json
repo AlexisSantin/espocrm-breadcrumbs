@@ -1,0 +1,25 @@
+{
+    "labels": {
+        "Breadcrumbs options": "Options"
+    },
+    "fields": {
+        "breadcrumbsEnabled": "Enable Breadcrumbs",
+        "breadcrumbsVisible": "Show the recent screens trail",
+        "breadcrumbsVisibleUserEditable": "Users can change it",
+        "breadcrumbsStyle": "Style of the recent screens trail",
+        "breadcrumbsStyleUserEditable": "Users can change it"
+    },
+    "options": {
+        "breadcrumbsStyle": {
+            "chips": "Chips",
+            "text": "Text"
+        }
+    },
+    "tooltips": {
+        "breadcrumbsEnabled": "When off, the trail leaves the top bar for everyone, no screen is recorded, and the Breadcrumbs options leave the users' Preferences.",
+        "breadcrumbsVisible": "The last screens viewed show at the top left. When the trail does not show, no screen is recorded. This value applies to every user who has not chosen another one.",
+        "breadcrumbsVisibleUserEditable": "Shows the option in each user's Preferences (User Interface). A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone.",
+        "breadcrumbsStyle": "How the trail looks: chips, or plain text links separated by ›. This value applies to every user who has not chosen another one.",
+        "breadcrumbsStyleUserEditable": "Shows the option in each user's Preferences (User Interface). A user who has not chosen follows your value, even after you change it. When unticked, your value applies to everyone."
+    }
+}
