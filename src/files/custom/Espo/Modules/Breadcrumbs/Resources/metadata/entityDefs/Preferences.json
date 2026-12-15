@@ -1,9 +1,14 @@
 {
     "fields": {
+        "breadcrumbsVisible": {
+            "type": "bool",
+            "view": "breadcrumbs:views/preferences/fields/bool-option",
+            "tooltip": true
+        },
         "breadcrumbsStyle": {
             "type": "enum",
-            "options": ["chips", "text"],
-            "default": "chips",
+            "options": ["", "chips", "text"],
+            "view": "breadcrumbs:views/preferences/fields/enum-option",
             "tooltip": true
         }
     }

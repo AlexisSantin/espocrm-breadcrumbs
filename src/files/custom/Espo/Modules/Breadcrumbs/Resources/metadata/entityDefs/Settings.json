@@ -1,0 +1,30 @@
+{
+    "fields": {
+        "breadcrumbsEnabled": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "breadcrumbsVisible": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "breadcrumbsVisibleUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        },
+        "breadcrumbsStyle": {
+            "type": "enum",
+            "options": ["chips", "text"],
+            "default": "chips",
+            "tooltip": true
+        },
+        "breadcrumbsStyleUserEditable": {
+            "type": "bool",
+            "default": true,
+            "tooltip": true
+        }
+    }
+}

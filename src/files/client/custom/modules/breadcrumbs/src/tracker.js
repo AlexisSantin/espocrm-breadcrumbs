@@ -21,6 +21,7 @@
 
 import {entryFromRoute, recordKey} from 'breadcrumbs:helpers/trail';
 import {getStore} from 'breadcrumbs:store';
+import {isShown} from 'breadcrumbs:helpers/options';
 
 /**
  * Records each screen once it is shown.
@@ -167,6 +168,11 @@ function capture(title) {
     }
 
     state.userId = userId;
+
+    // The trail hidden for this user: nothing is recorded.
+    if (!isShown(view.getConfig(), view.getPreferences())) {
+        return;
+    }
 
     const entry = entryFor(view, title);
 

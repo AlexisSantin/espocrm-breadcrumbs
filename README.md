@@ -23,11 +23,37 @@ The pages to create or edit a record and the login page are not recorded. A reco
 
 ### Chips or text
 
-Each user chooses in **Preferences → User Interface → Recent screens trail**: **Chips** (the default, shown above) or **Text**, plain links separated by ›, lighter on the eye:
+The trail shows as **Chips** (the default, shown above) or as **Text**, plain links separated by ›, lighter on the eye. The administrator chooses for everyone, and each user can choose for themselves in **Preferences → User Interface → Style of the recent screens trail** (see [Settings](#settings)):
 
 ![The same trail as text links: Claire Martin (quick view) › Field Manager · Contact › 2027 contract renewal › Emma Leroy](docs/screenshots/text-style.png)
 
 With the navigation bar on top (tabs at the top instead of the side menu), there is no room left next to the tabs: only the ⌄ button shows, with the same list. On phones the trail is hidden.
+
+## Settings
+
+**Administration → Customization → Breadcrumbs** turns Breadcrumbs on or off and sets its options for everyone. For each option, **Users can change it** decides whether users may choose for themselves.
+
+| Option | Default | Users can change it |
+| --- | --- | --- |
+| Show the recent screens trail | On | Yes |
+| Style of the recent screens trail | Chips | Yes |
+
+- **Each user, if allowed.** An option users can change shows in their **Preferences → User Interface**. A user who has not chosen follows the administrator's value, even after the administrator changes it; only a different choice is kept.
+- **Not allowed: the same for everyone.** When **Users can change it** is unticked, the option leaves the Preferences and the administrator's value applies to everyone, whatever they had chosen before.
+- **Trail hidden.** For a user whose trail does not show, no screen is recorded.
+- **Breadcrumbs off.** The trail leaves the top bar for everyone, no screen is recorded, and the options leave the Preferences. EspoCRM's clock button works as usual.
+
+The settings are stored under these configuration keys:
+
+| Setting | Key | Default |
+| --- | --- | --- |
+| Enable Breadcrumbs | `breadcrumbsEnabled` | `true` |
+| Show the recent screens trail | `breadcrumbsVisible` | `true` |
+| Users can change it | `breadcrumbsVisibleUserEditable` | `true` |
+| Style of the recent screens trail | `breadcrumbsStyle` | `chips` |
+| Users can change it | `breadcrumbsStyleUserEditable` | `true` |
+
+Upgrading from 0.1 keeps each user's choice of the **Text** style; users on **Chips** follow the administrator's value. Uninstalling removes these settings; the users' own choices stay and apply again after a reinstallation.
 
 ## Privacy and access rights
 
